@@ -9,9 +9,9 @@
 
 /* Default Hamburger Variables */
 .header-burger-btn {
-  --b-hamburger-layer-height: 2px;       /* thickness */
-  --b-hamburger-color: var(--navigationLinkColor, #000);  /* bar color */
-  --b-hamburger-speed: 0.35s;            /* animation speed */
+  --b-hamburger-layer-height: 2px;                       /* thickness */
+  --b-hamburger-color: var(--navigationLinkColor, #000); /* bar color */
+  --b-hamburger-speed: 0.35s;                            /* animation speed */
 }
 
 /* Hide Squarespace’s built-in buns (top, patty, bottom) */
@@ -21,7 +21,7 @@
   opacity: 0 !important;
 }
 
-/* Base burger button + box styles */
+/* Base burger button + box styles (Squarespace DOM) */
 .header-burger-btn {
   font: inherit;
   display: flex;
@@ -44,6 +44,7 @@
   height: 21px;
 }
 
+/* We draw the lines via pseudo-elements */
 .burger-inner,
 .burger-inner::before,
 .burger-inner::after {
@@ -51,8 +52,9 @@
   width: 35px;
   height: var(--b-hamburger-layer-height, 3px);
   background-color: var(--b-hamburger-color);
-  transition: transform var(--b-hamburger-speed) ease,
-              opacity var(--b-hamburger-speed) ease;
+  transition:
+    transform var(--b-hamburger-speed) ease,
+    opacity var(--b-hamburger-speed) ease;
   content: "";
 }
 
@@ -60,45 +62,46 @@
   top: 50%;
   margin-top: calc(var(--b-hamburger-layer-height) / -2);
 }
-.burger-inner::before {
-  top: -9px;
+.burger-inner::before { top: -9px; }
+.burger-inner::after  { bottom: -9px; }
+
+/* Optional: when the menu overlay is open, follow overlay link color */
+.header--menu-open .header-burger-btn .burger-inner,
+.header--menu-open .header-burger-btn .burger-inner::before,
+.header--menu-open .header-burger-btn .burger-inner::after {
+  background-color: var(--menuOverlayNavigationLinkColor, var(--b-hamburger-color));
 }
-.burger-inner::after {
-  bottom: -9px;
+
+/* Hover & Active States */
+.header-burger-btn:hover,
+.header-burger-btn.burger--active:hover,
+.header-burger-btn.burger--active:active {
+  opacity: 0.7;
 }
 
 /* * Collapse Reverse
    */
-.header-burger-btn--collapse-r .burger-inner {
+.header-burger-btn .burger-inner {
   top: auto;
   bottom: 0;
   transition-duration: 0.13s;
   transition-delay: 0.13s;
   transition-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19); }
-  .header-burger-btn--collapse-r .burger-inner::after {
+  .header-burger-btn .burger-inner::after {
     top: -20px;
     transition: top 0.2s 0.2s cubic-bezier(0.33333, 0.66667, 0.66667, 1), opacity 0.1s linear; }
-  .header-burger-btn--collapse-r .burger-inner::before {
+  .header-burger-btn .burger-inner::before {
     transition: top 0.12s 0.2s cubic-bezier(0.33333, 0.66667, 0.66667, 1), transform 0.13s cubic-bezier(0.55, 0.055, 0.675, 0.19); }
 
-.header-burger-btn--collapse-r.burger--active .burger-inner {
+.header-burger-btn.burger--active .burger-inner {
   transform: translate3d(0, -10px, 0) rotate(45deg);
   transition-delay: 0.22s;
   transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1); }
-  .header-burger-btn--collapse-r.burger--active .burger-inner::after {
+  .header-burger-btn.burger--active .burger-inner::after {
     top: 0;
     opacity: 0;
     transition: top 0.2s cubic-bezier(0.33333, 0, 0.66667, 0.33333), opacity 0.1s 0.22s linear; }
-  .header-burger-btn--collapse-r.burger--active .burger-inner::before {
+  .header-burger-btn.burger--active .burger-inner::before {
     top: 0;
     transform: rotate(90deg);
     transition: top 0.1s 0.16s cubic-bezier(0.33333, 0, 0.66667, 0.33333), transform 0.13s 0.25s cubic-bezier(0.215, 0.61, 0.355, 1); }
-
-/* Hover & Active States */
-.header-burger-btn.hamburger--collapse-r.burger--active:hover,
-.header-burger-btn.hamburger--collapse-r:hover {
-  opacity: 0.7;
-}
-.header-burger-btn.hamburger--collapse-r.burger--active:active {
-  opacity: 0.7;
-}
