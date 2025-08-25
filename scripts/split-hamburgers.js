@@ -38,6 +38,17 @@ animations.forEach((block) => {
   // Normalize selectors for Squarespace
   css = css.replace(/\.hamburger/g, `.header-burger-btn`);
 
+  // Comment banner
+  const banner = `/*!
+ * Hamburgers
+ * @description CSS-animated hamburgers for Squarespace website
+ * @author @Squarewebsites
+ * @site https://www.squarewebsites.org/
+ * @link https://www.squarewebsites.org/
+ * @origin https://jonsuh.com/hamburgers/
+ */
+`;
+
   // Default Squarespace variables for thickness, color, speed
   const defaultVars = `
 /* Default Hamburger Variables */
@@ -55,7 +66,7 @@ animations.forEach((block) => {
 }
 `;
 
-  // hover/active states
+  // Hover/active states
   const extraStates = `
 /* Hover & Active States */
 .header-burger-btn.hamburger--${animName}.burger--active:hover {
@@ -67,7 +78,7 @@ animations.forEach((block) => {
 `;
 
   // Combine everything
-  const outputCss = defaultVars + "\n" + css + "\n" + extraStates;
+  const outputCss = banner + defaultVars + "\n" + css + "\n" + extraStates;
 
   // Write output file under src/
   const outputPath = path.join(outputDir, `${animName}.css`);
@@ -75,4 +86,4 @@ animations.forEach((block) => {
   console.log(`✅ Generated: ${animName}.css`);
 });
 
-console.log("✨ All animations split successfully into src/ folder with default variables!");
+console.log("✨ All animations split successfully into src/ folder with default variables + banner!");
