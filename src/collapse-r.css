@@ -13,43 +13,90 @@
   --b-hamburger-color: var(--navigationLinkColor, #000);  /* bar color */
   --b-hamburger-speed: 0.35s;            /* animation speed */
 }
-.header-burger-btn .hamburger-inner,
-.header-burger-btn .hamburger-inner::before,
-.header-burger-btn .hamburger-inner::after {
-  height: var(--b-hamburger-layer-height);
+
+/* Hide Squarespace’s built-in buns (top, patty, bottom) */
+.burger-inner .top-bun,
+.burger-inner .patty,
+.burger-inner .bottom-bun {
+  opacity: 0 !important;
+}
+
+/* Base burger button + box styles */
+.header-burger-btn {
+  font: inherit;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 35px;
+  height: 35px;
+  margin: 0;
+  padding: 1px 6px;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  transition: opacity 0.15s linear;
+}
+
+.burger-box {
+  position: relative;
+  display: inline-block;
+  width: 35px;
+  height: 21px;
+}
+
+.burger-inner,
+.burger-inner::before,
+.burger-inner::after {
+  position: absolute;
+  width: 35px;
+  height: var(--b-hamburger-layer-height, 3px);
   background-color: var(--b-hamburger-color);
-  transition-duration: var(--b-hamburger-speed);
+  transition: transform var(--b-hamburger-speed) ease,
+              opacity var(--b-hamburger-speed) ease;
+  content: "";
+}
+
+.burger-inner {
+  top: 50%;
+  margin-top: calc(var(--b-hamburger-layer-height) / -2);
+}
+.burger-inner::before {
+  top: -9px;
+}
+.burger-inner::after {
+  bottom: -9px;
 }
 
 /* * Collapse Reverse
    */
-.header-burger-btn--collapse-r .header-burger-btn-inner {
+.header-burger-btn--collapse-r .burger-inner {
   top: auto;
   bottom: 0;
   transition-duration: 0.13s;
   transition-delay: 0.13s;
   transition-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19); }
-  .header-burger-btn--collapse-r .header-burger-btn-inner::after {
+  .header-burger-btn--collapse-r .burger-inner::after {
     top: -20px;
     transition: top 0.2s 0.2s cubic-bezier(0.33333, 0.66667, 0.66667, 1), opacity 0.1s linear; }
-  .header-burger-btn--collapse-r .header-burger-btn-inner::before {
+  .header-burger-btn--collapse-r .burger-inner::before {
     transition: top 0.12s 0.2s cubic-bezier(0.33333, 0.66667, 0.66667, 1), transform 0.13s cubic-bezier(0.55, 0.055, 0.675, 0.19); }
 
-.header-burger-btn--collapse-r.is-active .header-burger-btn-inner {
+.header-burger-btn--collapse-r.burger--active .burger-inner {
   transform: translate3d(0, -10px, 0) rotate(45deg);
   transition-delay: 0.22s;
   transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1); }
-  .header-burger-btn--collapse-r.is-active .header-burger-btn-inner::after {
+  .header-burger-btn--collapse-r.burger--active .burger-inner::after {
     top: 0;
     opacity: 0;
     transition: top 0.2s cubic-bezier(0.33333, 0, 0.66667, 0.33333), opacity 0.1s 0.22s linear; }
-  .header-burger-btn--collapse-r.is-active .header-burger-btn-inner::before {
+  .header-burger-btn--collapse-r.burger--active .burger-inner::before {
     top: 0;
     transform: rotate(90deg);
     transition: top 0.1s 0.16s cubic-bezier(0.33333, 0, 0.66667, 0.33333), transform 0.13s 0.25s cubic-bezier(0.215, 0.61, 0.355, 1); }
 
 /* Hover & Active States */
-.header-burger-btn.hamburger--collapse-r.burger--active:hover {
+.header-burger-btn.hamburger--collapse-r.burger--active:hover,
+.header-burger-btn.hamburger--collapse-r:hover {
   opacity: 0.7;
 }
 .header-burger-btn.hamburger--collapse-r.burger--active:active {
