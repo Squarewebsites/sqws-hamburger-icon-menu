@@ -1,6 +1,6 @@
 {
-  "name": "sqws-hamburger-menu",
-  "version": "4.0.0",
+  "name": "sqws-hamburger-icon-menu",
+  "version": "1.0.0",
   "description": "Free Squarespace Animated Hamburger Menu from Squarewebsites Plugins",
   "main": "index.js",
   "scripts": {
